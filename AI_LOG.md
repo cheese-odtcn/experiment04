@@ -271,5 +271,50 @@ src\routing.py:5: NotImplementedError
 =============================================== short test summary info ===============================================
 FAILED student_tests/test_routing_edge.py::test_prefix_but_not_full_length_is_incomplete - NotImplementedError: 请完成实验四任务
 1 failed in 0.21s
+
+
+PS C:\Users\53490\Desktop\experiment04> .venv\Scripts\python.exe -m pytest student_tests/test_partial_acquire.py -q
+FF                                                                                                               [100%]
+====================================================== FAILURES =======================================================
+__________________________________ test_partial_failure_leaves_no_partial_occupation __________________________________
+
+    def test_partial_failure_leaves_no_partial_occupation():
+        pool = ResourcePool()
+>       assert pool.acquire("C1", ["trunk:T1"]) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_partial_acquire.py:6:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x000001E5C4143380>, call_id = 'C1', keys = ['trunk:T1']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+____________________________________ test_release_only_own_and_repeat_returns_zero ____________________________________
+
+    def test_release_only_own_and_repeat_returns_zero():
+        pool = ResourcePool()
+>       assert pool.acquire("C1", ["user:1001", "trunk:T1"]) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_partial_acquire.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x000001E5C41C5950>, call_id = 'C1', keys = ['user:1001', 'trunk:T1']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+=============================================== short test summary info ===============================================
+FAILED student_tests/test_partial_acquire.py::test_partial_failure_leaves_no_partial_occupation - NotImplementedError: 请完成实验四任务
+FAILED student_tests/test_partial_acquire.py::test_release_only_own_and_repeat_returns_zero - NotImplementedError: 请完成实验四任务
+2 failed in 0.23s
 ## 验证证据
 请填写本人分析与真实证据。
